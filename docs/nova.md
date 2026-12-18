@@ -106,7 +106,7 @@ Two hard constraints shape the crate layout:
 
 2. **Everyday gates must stay cheap.** The gate suite runs `cargo clippy/test --workspace`,
    which builds every member — so once `nova` pulls `wgpu`, *every* gate would rebuild it
-   (minutes + GBs, the ENOSPC trap CLAUDE.md warns about). So the heavy deps live behind a
+   (minutes + GBs, the ENOSPC trap AGENTS.md warns about). So the heavy deps live behind a
    **default-off `gpu` feature** (the `http-provider` pattern): `--workspace` builds the
    cheap `gpu`-off crate (the pure `Scene` model + tests), and the GPU path is built
    deliberately with **`cargo clippy/build -p nova --features gpu`** when that code changes.
